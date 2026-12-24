@@ -1,0 +1,24 @@
+{
+  "project": "tenant-file-access",
+  "mode": "local build",
+  "browser": "Chromium 159.0.8154.113",
+  "node": "v24.22.3",
+  "checks": [
+    "Browser simulation · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Browser simulation · North reviewer sees six samples",
+    "Browser simulation · revoked reviewer loses list",
+    "Browser simulation · separate South listing",
+    "Browser simulation · guest has no files",
+    "Local service · no page overflow at 320, 360, 390, 430, 768, 1024, 1440 CSS px",
+    "Local service · North reviewer sees six samples",
+    "Local service · revoked reviewer loses list",
+    "Local service · separate South listing",
+    "Local service · guest has no files"
+  ],
+  "captures": [
+    "overview",
+    "before",
+    "after",
+    "mobile"
+  ]
+}
