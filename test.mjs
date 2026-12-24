@@ -132,6 +132,8 @@ try {
     }
     await identity('review', 'Reviewer')
     test((await $('.entry').count()) === 6, tag + ' · North reviewer sees six samples')
+    await $('.entry button').first().focus()
+    await image('reviewer')
     const pending = page.waitForEvent('download')
     await $('.entry button').first().click()
     const file = await pending
@@ -147,18 +149,41 @@ try {
     await wait('#revoke', 'Remove')
     await identity('review', 'Reviewer')
     await image('after')
+    await identity('owner', 'Remove reviewer')
+    await $('#upload').setInputFiles({
+      name: 'Sample.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('VerisMetric sample'),
+    })
+    assert.equal(await txt('#filename'), 'Sample.txt')
+    await click('#send')
+    await wait('.dashboard .entry', 'Sample.txt')
+    test((await $('.entry').count()) === 7, tag + ' · uploading a sample adds one North file')
     await identity('south', 'South · Admin')
     await wait('h2', 'South')
     test((await $('.entry').count()) === 6, tag + ' · separate South listing')
     await click('#lang')
     assert.equal(await $('.dashboard').getAttribute('dir'), 'rtl')
+    await image('arabic')
     await mobile()
     await click('#lang')
     await identity('guest', 'No access')
     test(!(await $('.entry').count()), tag + ' · guest has no files')
+    await image('guest')
 
     await fit()
   }
+
+  const expectedLocale = (await $('html').getAttribute('lang')) === 'ar' ? 'ar/' : ''
+  assert.equal(
+    await $('[data-study]').getAttribute('href'),
+    'https://ethanchen7vm.github.io/ethanchen7vm/' + expectedLocale + name + '/',
+  )
+  assert.equal(
+    await $('[data-repo]').getAttribute('href'),
+    'https://github.com/ethanchen7vm/' + name,
+  )
+  await fit()
 
   assert.deepEqual([...problems], [])
   const report = {

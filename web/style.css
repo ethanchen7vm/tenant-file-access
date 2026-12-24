@@ -497,3 +497,51 @@ header {
     font-size: 38px;
   }
 }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+}
+footer span {
+  margin-inline-end: auto;
+}
+footer a {
+  padding-block: 9px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.choose {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  border: 1.5px dashed #9e99d7;
+  border-radius: 10px;
+  background: #f7f6ff;
+  color: #413496;
+  margin-block: 14px;
+  padding: 13px;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+.choose input[type='file'] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.choose:focus-within {
+  outline: 3px solid #c04a0f;
+  outline-offset: 3px;
+}
+#filename {
+  color: var(--ink);
+  font-weight: 400;
+}

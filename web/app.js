@@ -138,7 +138,9 @@ function portal(s) {
     (s.allowed && s.role === 'Admin' && s.host === 'source'
       ? '<p>' +
         t('Synthetic files only · TXT / PDF · 512 KB max', 'ملفات تجريبية فقط · 512 كيلوبايت') +
-        '</p><input aria-label="File" type="file" accept=".txt,.pdf" id="upload">' +
+        '</p><label class="choose"><input type="file" accept=".txt,.pdf" id="upload"><span>' +
+        t('Choose a sample file', 'اختر ملفًا تجريبيًا') +
+        '</span><bdi id="filename"></bdi></label>' +
         btn('send', t('Upload file', 'رفع الملف'), true)
       : '<p>' + t('Read only', 'للقراءة فقط') + '</p>') +
     '</div></div></div>'
@@ -155,6 +157,11 @@ function portal(s) {
   })
   on('refresh', () => load())
   on('revoke', () => load('toggle'))
+  const chooser = $('#upload')
+  if (chooser)
+    chooser.onchange = () => {
+      $('#filename').textContent = chooser.files[0]?.name || ''
+    }
   on('send', async () => {
     let f = $('#upload').files[0]
     if (!f || f.size > 524288) return say('Choose a small sample file')
