@@ -110,6 +110,10 @@ This exercise uses an explicit synthetic identity selector. It demonstrates auth
 
 This is an independent VerisMetric example with synthetic data. Please use sample inputs.
 
+## Check access after revocation
+
+Remove a reviewer and repeat the download with the same file reference. For a Supabase implementation, the [membership and private storage guide](https://verismetric.com/guides/supabase-rls-multi-tenant-guide/) explains why the next request and a previously issued signed URL can behave differently.
+
 ---
 
 **Keep exploring**　[Export Desk · Give each paid order one credit grant](https://ethanchen7vm.github.io/ethanchen7vm/stripe-fulfillment-ledger/)　 ·　 [Field Notes · Guide a reader through two form errors](https://ethanchen7vm.github.io/ethanchen7vm/accessible-form-recovery/)
